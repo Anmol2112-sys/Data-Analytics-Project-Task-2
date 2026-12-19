@@ -1,7 +1,6 @@
 import matplotlib
 matplotlib.use('TkAgg')
 import matplotlib.pyplot as plt
-# ...rest of your code...
 import pandas as pd
 import numpy as np
 import seaborn as sns
@@ -12,20 +11,16 @@ from sklearn.ensemble import RandomForestClassifier
 from xgboost import XGBClassifier
 from sklearn.metrics import classification_report, confusion_matrix, roc_auc_score, roc_curve, auc
 
-# 1. Load Dataset
-# generate_diabetes_data.py
-
+ #1.Load Dataset
 import pandas as pd
 import numpy as np
 import random
 
-# Number of rows to generate
-num_rows = 768  # same as the famous Pima Indians dataset
 
-# Set seed for reproducibility
+num_rows = 768  
 np.random.seed(42)
 
-# Generate synthetic data
+#Generate synthetic data
 data = {
     'Pregnancies': np.random.randint(0, 17, size=num_rows),
     'Glucose': np.random.randint(70, 200, size=num_rows),
@@ -38,8 +33,6 @@ data = {
     'Outcome': np.random.randint(0, 2, size=num_rows)
 }
 
-
-
 url = "https://raw.githubusercontent.com/jbrownlee/Datasets/master/pima-indians-diabetes.data.csv"
 column_names = [
     'Pregnancies', 'Glucose', 'BloodPressure', 'SkinThickness',
@@ -47,17 +40,17 @@ column_names = [
 ]
 df = pd.read_csv(url, names=column_names)# Pima Indians Diabetes Dataset
 
-# 2. Data Preprocessing
+#2.Data Preprocessing
 X = df.drop('Outcome', axis=1)
 y = df['Outcome']
 
 scaler = StandardScaler()
 X_scaled = scaler.fit_transform(X)
 
-# 3. Train-Test Split
+#3. Train-Test Split
 X_train, X_test, y_train, y_test = train_test_split(X_scaled, y, test_size=0.2, random_state=42)
 
-# 4. Model Training
+#4. Model Training
 models = {
     "Logistic Regression": LogisticRegression(),
     "Random Forest": RandomForestClassifier(n_estimators=100, random_state=42),
@@ -72,7 +65,7 @@ for name, model in models.items():
     print(classification_report(y_test, preds))
     print(f"ROC-AUC: {auc_score:.3f}")
 
-# 5. Feature Importance (Random Forest Example)
+#5. Feature Importance (Random Forest Example)
 rf = models["Random Forest"]
 importances = rf.feature_importances_
 features = X.columns
@@ -81,7 +74,7 @@ sns.barplot(x=importances, y=features)
 plt.title("Feature Importance - Random Forest")
 plt.show()
 
-# 6. Confusion Matrix (Random Forest)
+#6. Confusion Matrix (Random Forest)
 best_model = models["Random Forest"]
 cm = confusion_matrix(y_test, best_model.predict(X_test))
 sns.heatmap(cm, annot=True, fmt='d', cmap='Blues')
@@ -90,7 +83,7 @@ plt.xlabel("Predicted")
 plt.ylabel("Actual")
 plt.show()
 
-# 7. ROC Curve (Random Forest)
+#7. ROC Curve (Random Forest)
 y_score = best_model.predict_proba(X_test)[:, 1]
 fpr, tpr, thresholds = roc_curve(y_test, y_score)
 roc_auc = auc(fpr, tpr)
